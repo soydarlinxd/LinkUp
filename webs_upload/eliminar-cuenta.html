@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solicita la eliminación de tu cuenta de Link Up. Procesamos tu solicitud en un plazo máximo de 30 días hábiles.">
+  <title>Eliminar mi cuenta — Link Up</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <a href="politica-privacidad.html" class="logo" aria-label="Link Up">
+        <span class="logo-icon">LU</span>
+        <span class="logo-text">Link Up</span>
+      </a>
+    </header>
+
+    <main class="card">
+      <h1>Eliminar mi cuenta</h1>
+      <p class="subtitle">
+        Solicita la eliminación permanente de tu cuenta y todos los datos asociados.
+      </p>
+
+      <div class="alert alert-warning" role="alert">
+        <strong>Esta acción es irreversible.</strong> Una vez eliminada tu cuenta, no podrás
+        recuperar tu perfil, mensajes, videos, estadísticas ni ningún otro dato.
+      </div>
+
+      <section class="section">
+        <h2>¿Qué se elimina?</h2>
+        <p>Al eliminar tu cuenta, borramos de forma permanente:</p>
+        <ul class="deletion-list">
+          <li>Tu perfil (nombre, usuario, foto, bio y deportes)</li>
+          <li>Tus mensajes directos y de chat grupal</li>
+          <li>Tus fotos y videos subidos</li>
+          <li>Tus estadísticas deportivas y logros</li>
+          <li>Tus favoritos, RSVPs y actividad en el mapa</li>
+          <li>Datos de organización (si tienes cuenta de reclutador)</li>
+        </ul>
+      </section>
+
+      <section class="section">
+        <h2>Plazo de eliminación</h2>
+        <p>
+          Procesamos tu solicitud en un plazo máximo de <strong>30 días hábiles</strong>,
+          conforme a nuestra
+          <a href="politica-privacidad.html">política de privacidad</a>.
+          Conservaremos únicamente la información que estemos legalmente obligados a mantener.
+        </p>
+      </section>
+
+      <div class="alert alert-info" role="note">
+        Si tienes una suscripción Premium activa, cancela primero tu suscripción desde
+        Google Play o App Store antes de solicitar la eliminación de tu cuenta.
+      </div>
+
+      <section class="section">
+        <h2>Cómo solicitar la eliminación</h2>
+        <ol class="steps">
+          <li>Completa el formulario con el correo y la contraseña de tu cuenta.</li>
+          <li>Repite tu contraseña para confirmar que eres el titular de la cuenta.</li>
+          <li>Verificamos tus credenciales antes de enviar la solicitud.</li>
+          <li>Recibirás confirmación por correo una vez procesada tu solicitud.</li>
+        </ol>
+      </section>
+
+      <div class="alert alert-info" role="note">
+        ¿Iniciaste sesión con Google? Escríbenos directamente a
+        <a href="mailto:contact@linkupfun.com">contact@linkupfun.com</a>
+        desde el correo asociado a tu cuenta.
+      </div>
+
+      <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+
+      <form id="deletion-form" novalidate>
+        <div class="form-group">
+          <label for="email">Correo electrónico de tu cuenta *</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="tu@correo.com"
+            required
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña *</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Tu contraseña"
+            required
+            minlength="6"
+            autocomplete="current-password"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="password-confirm">Confirmar contraseña *</label>
+          <input
+            type="password"
+            id="password-confirm"
+            name="password-confirm"
+            placeholder="Repite tu contraseña"
+            required
+            minlength="6"
+            autocomplete="new-password"
+          >
+          <p id="password-match-error" class="field-error" hidden>
+            Las contraseñas no coinciden.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="username">Nombre de usuario (opcional)</label>
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="@tuusuario"
+            autocomplete="username"
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="reason">Motivo de la eliminación (opcional)</label>
+          <textarea
+            id="reason"
+            name="reason"
+            placeholder="Cuéntanos por qué deseas eliminar tu cuenta..."
+          ></textarea>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="confirm" name="confirm" required>
+          <label for="confirm">
+            Entiendo que la eliminación de mi cuenta es permanente e irreversible,
+            y que todos mis datos serán borrados en un plazo de 30 días hábiles.
+          </label>
+        </div>
+
+        <button type="submit" class="btn btn-danger" id="submit-btn" disabled>
+          Verificar y enviar solicitud
+        </button>
+
+        <a href="politica-privacidad.html" class="btn btn-secondary">
+          Cancelar y volver
+        </a>
+      </form>
+    </main>
+
+    <nav class="nav-links" aria-label="Enlaces relacionados">
+      <a href="politica-privacidad.html">Política de privacidad</a>
+      <a href="mailto:contact@linkupfun.com">contact@linkupfun.com</a>
+    </nav>
+
+    <footer class="footer">
+      <p>&copy; 2026 Link Up · <a href="mailto:contact@linkupfun.com">contact@linkupfun.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://xeittdrbsezxxnadoqmk.supabase.co';
+    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhlaXR0ZHJic2V6eHhuYWRvcW1rIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE4MzE5MDEsImV4cCI6MjA5NzQwNzkwMX0.0wG2vDlcWt7n-eRmIU1XFvwFgi5sVgInw8edoJcTPO0';
+
+    const form = document.getElementById('deletion-form');
+    const emailInput = document.getElementById('email');
+    const passwordInput = document.getElementById('password');
+    const passwordConfirmInput = document.getElementById('password-confirm');
+    const passwordMatchError = document.getElementById('password-match-error');
+    const confirmCheckbox = document.getElementById('confirm');
+    const submitBtn = document.getElementById('submit-btn');
+    const formStatus = document.getElementById('form-status');
+
+    let supabaseClient = null;
+
+    window.addEventListener('load', function () {
+      if (typeof supabase !== 'undefined') {
+        supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+      }
+    });
+
+    function passwordsMatch() {
+      const password = passwordInput.value;
+      const confirm = passwordConfirmInput.value;
+      if (confirm === '') return true;
+      return password === confirm;
+    }
+
+    function updatePasswordMatchUI() {
+      const match = passwordsMatch();
+      const hasConfirm = passwordConfirmInput.value !== '';
+
+      passwordMatchError.hidden = !hasConfirm || match;
+      passwordConfirmInput.classList.toggle('input-error', hasConfirm && !match);
+      passwordInput.classList.toggle('input-error', hasConfirm && !match);
+    }
+
+    function updateSubmitState() {
+      const emailValid = emailInput.validity.valid && emailInput.value.trim() !== '';
+      const passwordValid = passwordInput.value.length >= 6;
+      const passwordsOk = passwordsMatch() && passwordConfirmInput.value !== '';
+      submitBtn.disabled = !(emailValid && passwordValid && passwordsOk && confirmCheckbox.checked);
+    }
+
+    function showStatus(message, type) {
+      formStatus.textContent = message;
+      formStatus.className = 'form-status visible ' + type;
+    }
+
+    function hideStatus() {
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+    }
+
+    emailInput.addEventListener('input', updateSubmitState);
+    passwordInput.addEventListener('input', function () {
+      updatePasswordMatchUI();
+      updateSubmitState();
+    });
+    passwordConfirmInput.addEventListener('input', function () {
+      updatePasswordMatchUI();
+      updateSubmitState();
+    });
+    confirmCheckbox.addEventListener('change', updateSubmitState);
+
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      hideStatus();
+
+      if (!passwordsMatch()) {
+        showStatus('Las contraseñas no coinciden. Revísalas e inténtalo de nuevo.', 'error');
+        return;
+      }
+
+      if (!supabaseClient) {
+        showStatus('No se pudo conectar con el servicio de verificación. Inténtalo más tarde.', 'error');
+        return;
+      }
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+      const username = document.getElementById('username').value.trim();
+      const reason = document.getElementById('reason').value.trim();
+
+      submitBtn.disabled = true;
+      showStatus('Verificando tus credenciales…', 'loading');
+
+      try {
+        const { error } = await supabaseClient.auth.signInWithPassword({
+          email: email,
+          password: password,
+        });
+
+        if (error) {
+          showStatus(
+            'Correo o contraseña incorrectos. Solo el titular de la cuenta puede solicitar la eliminación.',
+            'error'
+          );
+          submitBtn.disabled = false;
+          return;
+        }
+
+        await supabaseClient.auth.signOut();
+
+        let body = 'Hola,\n\n';
+        body += 'Solicito la eliminación permanente de mi cuenta de Link Up.\n\n';
+        body += 'Correo de la cuenta: ' + email + '\n';
+        if (username) body += 'Nombre de usuario: ' + username + '\n';
+        if (reason) body += 'Motivo: ' + reason + '\n';
+        body += '\nHe verificado mi identidad con correo y contraseña en la página web.\n';
+        body += 'Confirmo que entiendo que esta acción es irreversible ';
+        body += 'y que mis datos serán eliminados en un plazo de 30 días hábiles.\n\n';
+        body += 'Gracias.';
+
+        const mailto = 'mailto:contact@linkupfun.com'
+          + '?subject=' + encodeURIComponent('Solicitud de eliminación de cuenta — Link Up')
+          + '&body=' + encodeURIComponent(body);
+
+        showStatus('Identidad verificada. Abriendo tu cliente de correo…', 'loading');
+        window.location.href = mailto;
+      } catch (err) {
+        showStatus('Ocurrió un error al verificar tu cuenta. Inténtalo de nuevo.', 'error');
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
